@@ -1,75 +1,115 @@
-# React + TypeScript + Vite
+# 🌍 Countries App
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+Une application React permettant d'explorer les informations sur les pays du monde (drapeaux, capitales, population, région, langues, monnaies, etc.) en utilisant l'API **REST Countries**.
 
-Currently, two official plugins are available:
+## 📸 Aperçu
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+> Ajoute ici une capture d'écran de ton application une fois déployée.
 
-## React Compiler
+## 🚀 Fonctionnalités
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+- Liste de tous les pays avec leur drapeau
+- Recherche d'un pays par nom
+- Filtrage par région (Afrique, Amériques, Asie, Europe, Océanie)
+- Affichage des détails d'un pays (capitale, population, langues, monnaies, pays frontaliers, etc.)
 
-## Expanding the ESLint configuration
+## 🛠️ Technologies utilisées
 
-If you are developing a production application, we recommend updating the configuration to enable type-aware lint rules:
+- [React.js](https://react.dev/)
+- [REST Countries API](https://restcountries.com/)
+- CSS / Tailwind / (adapte selon ce que tu utilises réellement)
 
-```js
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
+## 📦 Prérequis
 
-      // Remove tseslint.configs.recommended and replace with this
-      tseslint.configs.recommendedTypeChecked,
-      // Alternatively, use this for stricter rules
-      tseslint.configs.strictTypeChecked,
-      // Optionally, add this for stylistic rules
-      tseslint.configs.stylisticTypeChecked,
+Avant de commencer, assure-toi d'avoir installé sur ta machine :
 
-      // Other configs...
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
+- [Node.js](https://nodejs.org/) (version 16 ou supérieure recommandée)
+- npm (installé avec Node.js) ou [yarn](https://yarnpkg.com/)
+- [Git](https://git-scm.com/)
 
+## 📥 Installation
+
+### 1. Cloner le projet
+
+```bash
+git clone https://github.com/ton-utilisateur/nom-du-repo.git
 ```
 
-You can also install [eslint-plugin-react-x](https://github.com/Rel1cx/eslint-react/tree/main/packages/plugins/eslint-plugin-react-x) and [eslint-plugin-react-dom](https://github.com/Rel1cx/eslint-react/tree/main/packages/plugins/eslint-plugin-react-dom) for React-specific lint rules:
+### 2. Se déplacer dans le dossier du projet
 
-```js
-// eslint.config.js
-import reactX from 'eslint-plugin-react-x'
-import reactDom from 'eslint-plugin-react-dom'
+```bash
+cd nom-du-repo
+```
 
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
-      // Enable lint rules for React
-      reactX.configs['recommended-typescript'],
-      // Enable lint rules for React DOM
-      reactDom.configs.recommended,
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
+### 3. Installer les dépendances
+
+Avec npm :
+
+```bash
+npm install
+```
+
+Ou avec yarn :
+
+```bash
+yarn install
+```
+
+### 4. Démarrer le projet en local
+
+```bash
+npm start
+```
+
+Ou avec yarn :
+
+```bash
+yarn start
+```
+
+L'application sera accessible à l'adresse : [http://localhost:3000](http://localhost:3000)
+
+## 🌐 À propos de l'API utilisée
+
+Ce projet utilise l'API publique et gratuite **[REST Countries](https://restcountries.com/)**, qui fournit des informations détaillées sur tous les pays du monde : nom, capitale, région, population, drapeau, langues, monnaies, pays frontaliers, etc.
+
+### Endpoints principaux utilisés
+
+| Endpoint | Description |
+|---|---|
+| `GET https://restcountries.com/v3.1/all` | Récupère la liste de tous les pays |
+| `GET https://restcountries.com/v3.1/name/{name}` | Recherche un pays par son nom |
+| `GET https://restcountries.com/v3.1/region/{region}` | Récupère les pays d'une région donnée |
+| `GET https://restcountries.com/v3.1/alpha/{code}` | Récupère un pays par son code (ex : `fr`, `us`) |
+
+> ⚠️ Aucune clé API n'est requise pour utiliser REST Countries, ce qui rend l'intégration simple et rapide.
+
+## 📂 Structure du projet (exemple)
 
 ```
+countries-app/
+├── public/
+├── src/
+│   ├── components/
+│   ├── pages/
+│   ├── App.js
+│   └── index.js
+├── package.json
+└── README.md
+```
+
+## 📝 Scripts disponibles
+
+| Commande | Description |
+|---|---|
+| `npm start` | Démarre l'application en mode développement |
+| `npm run build` | Génère une version optimisée pour la production |
+| `npm test` | Lance les tests |
+
+## 🤝 Contribution
+
+Les contributions sont les bienvenues ! N'hésite pas à ouvrir une *issue* ou une *pull request*.
+
+## 📄 Licence
+
+Ce projet est sous licence MIT.
